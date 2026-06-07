@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D 弹射对战</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="game-container"></div>
+    
+    <div id="ui-container">
+      <div id="main-menu" class="menu-screen active">
+        <h1>🎯 3D 弹射对战</h1>
+        <div class="input-group">
+          <label>玩家名称</label>
+          <input type="text" id="player-name" placeholder="输入你的名字" maxlength="20">
+        </div>
+        <div class="button-group">
+          <button id="btn-create-room">创建房间</button>
+          <button id="btn-list-rooms">房间列表</button>
+        </div>
+        <div class="input-group">
+          <label>加入房间</label>
+          <input type="text" id="room-id-input" placeholder="输入房间ID">
+          <button id="btn-join-room">加入</button>
+        </div>
+        <div id="connection-status" class="status">正在连接服务器...</div>
+      </div>
+
+      <div id="room-lobby" class="menu-screen">
+        <h2>房间列表</h2>
+        <div id="rooms-list" class="rooms-list"></div>
+        <button id="btn-back-to-menu">返回</button>
+      </div>
+
+      <div id="game-room" class="menu-screen">
+        <h2>房间: <span id="room-id-display"></span></h2>
+        <div id="players-list" class="players-list"></div>
+        <div class="button-group">
+          <button id="btn-ready">准备</button>
+          <button id="btn-start-game" style="display: none;">开始游戏</button>
+          <button id="btn-leave-room">离开房间</button>
+        </div>
+      </div>
+
+      <div id="game-hud" class="hud">
+        <div class="hud-top">
+          <div id="scoreboard" class="scoreboard"></div>
+        </div>
+        <div class="hud-bottom">
+          <div id="aim-info" class="aim-info">拖拽弹弓发射小球</div>
+          <div id="powerups-hud" class="powerups-hud"></div>
+        </div>
+      </div>
+
+      <div id="game-end-screen" class="menu-screen overlay">
+        <h2 id="game-result-title">游戏结束</h2>
+        <div id="final-scores" class="final-scores"></div>
+        <div class="button-group">
+          <button id="btn-watch-replay">观看回放</button>
+          <button id="btn-back-to-lobby">返回房间</button>
+        </div>
+      </div>
+
+      <div id="replay-controls" class="replay-controls">
+        <div class="replay-progress">
+          <div id="replay-progress-bar" class="replay-progress-bar"></div>
+        </div>
+        <button id="btn-exit-replay">退出回放</button>
+      </div>
+
+      <div id="error-message" class="error-message"></div>
+      
+      <div id="debug-panel" class="debug-panel">
+        <div class="debug-header" id="debug-toggle">
+          ⚙️ 调试面板
+        </div>
+        <div class="debug-content" id="debug-content">
+          <div class="debug-item">
+            <label>模拟延迟 (ms): <span id="latency-value">0</span></label>
+            <input type="range" id="latency-slider" min="0" max="500" value="0" step="10">
+          </div>
+          <div class="debug-item">
+            <label>丢包率 (%): <span id="packetloss-value">0</span></label>
+            <input type="range" id="packetloss-slider" min="0" max="50" value="0" step="1">
+          </div>
+          <div class="debug-item">
+            <label>插值延迟 (ms): <span id="interp-value">100</span></label>
+            <input type="range" id="interp-slider" min="0" max="300" value="100" step="10">
+          </div>
+          <div class="debug-stats" id="debug-stats">
+            <div>快照数: <span id="snapshot-count">0</span></div>
+            <div>最新Tick: <span id="latest-tick">0</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="/src/main.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,520 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  background: #1a1a2e;
+}
+
+#app {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+#game-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+#ui-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.menu-screen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(26, 26, 46, 0.95);
+  padding: 40px;
+  border-radius: 20px;
+  border: 2px solid #e94560;
+  box-shadow: 0 0 40px rgba(233, 69, 96, 0.3);
+  pointer-events: auto;
+  display: none;
+  min-width: 400px;
+  max-width: 600px;
+}
+
+.menu-screen.active {
+  display: block;
+}
+
+h1 {
+  text-align: center;
+  color: #e94560;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  text-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+}
+
+h2 {
+  text-align: center;
+  color: #0f3460;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  color: #fff;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #0f3460;
+  border-radius: 10px;
+  background: #16213e;
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+  border-color: #e94560;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+button {
+  flex: 1;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  background: #e94560;
+  color: #fff;
+  pointer-events: auto;
+}
+
+button:hover {
+  background: #ff6b81;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(233, 69, 96, 0.4);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:disabled {
+  background: #555;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.status {
+  text-align: center;
+  color: #888;
+  font-size: 0.9rem;
+  margin-top: 20px;
+}
+
+.status.connected {
+  color: #4CAF50;
+}
+
+.status.error {
+  color: #e94560;
+}
+
+.rooms-list {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-bottom: 20px;
+  border: 1px solid #0f3460;
+  border-radius: 10px;
+  background: #16213e;
+}
+
+.room-item {
+  padding: 15px;
+  border-bottom: 1px solid #0f3460;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.room-item:hover {
+  background: #1f3460;
+}
+
+.room-item:last-child {
+  border-bottom: none;
+}
+
+.room-info {
+  color: #fff;
+}
+
+.room-info .room-name {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.room-info .room-id {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.room-players {
+  color: #e94560;
+  font-size: 0.9rem;
+}
+
+.players-list {
+  margin-bottom: 20px;
+  background: #16213e;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.player-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #0f3460;
+  color: #fff;
+}
+
+.player-item:last-child {
+  border-bottom: none;
+}
+
+.player-name {
+  font-weight: bold;
+}
+
+.player-status {
+  font-size: 0.8rem;
+}
+
+.player-status.ready {
+  color: #4CAF50;
+}
+
+.player-status.not-ready {
+  color: #ff9800;
+}
+
+.player-host {
+  color: #e94560;
+  font-size: 0.7rem;
+  margin-left: 5px;
+}
+
+.hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  pointer-events: none;
+}
+
+.hud.active {
+  display: block;
+}
+
+.hud-top {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.scoreboard {
+  background: rgba(26, 26, 46, 0.9);
+  padding: 15px 30px;
+  border-radius: 15px;
+  border: 2px solid #e94560;
+  display: flex;
+  gap: 30px;
+}
+
+.score-item {
+  text-align: center;
+  color: #fff;
+}
+
+.score-item .name {
+  font-size: 0.9rem;
+  color: #aaa;
+  margin-bottom: 5px;
+}
+
+.score-item .score {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #e94560;
+}
+
+.hud-bottom {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.aim-info {
+  background: rgba(26, 26, 46, 0.9);
+  padding: 10px 20px;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.error-message {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #e94560;
+  color: #fff;
+  padding: 15px 30px;
+  border-radius: 10px;
+  display: none;
+  z-index: 200;
+  pointer-events: auto;
+}
+
+.error-message.show {
+  display: block;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -20px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+#room-id-display {
+  color: #e94560;
+}
+
+.debug-panel {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(26, 26, 46, 0.95);
+  border: 2px solid #e94560;
+  border-radius: 10px;
+  z-index: 1000;
+  pointer-events: auto;
+  min-width: 200px;
+}
+
+.debug-header {
+  padding: 10px 15px;
+  cursor: pointer;
+  color: #e94560;
+  font-weight: bold;
+  user-select: none;
+}
+
+.debug-content {
+  padding: 0 15px 15px 15px;
+  display: block;
+}
+
+.debug-panel.collapsed .debug-content {
+  display: none;
+}
+
+.debug-item {
+  margin-bottom: 12px;
+}
+
+.debug-item label {
+  display: block;
+  color: #fff;
+  font-size: 0.8rem;
+  margin-bottom: 5px;
+}
+
+.debug-item input[type="range"] {
+  width: 100%;
+  cursor: pointer;
+}
+
+.debug-stats {
+  margin-top: 15px;
+  padding-top: 10px;
+  border-top: 1px solid #0f3460;
+  color: #aaa;
+  font-size: 0.8rem;
+}
+
+.debug-stats div {
+  margin-bottom: 5px;
+}
+
+.debug-stats span {
+  color: #4CAF50;
+}
+
+.powerups-hud {
+  position: absolute;
+  bottom: 0;
+  right: 20px;
+  display: flex;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.powerup-hud-item {
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  position: relative;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+
+.powerup-hud-item .cooldown {
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  right: 2px;
+  height: 4px;
+  background: rgba(0,0,0,0.5);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.powerup-hud-item .cooldown-fill {
+  height: 100%;
+  background: #fff;
+  transition: width 0.1s linear;
+}
+
+.overlay {
+  z-index: 200;
+  text-align: center;
+}
+
+.final-scores {
+  margin: 30px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.final-score-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  color: #fff;
+}
+
+.final-score-item.winner {
+  background: rgba(233, 69, 96, 0.3);
+  border: 1px solid #e94560;
+}
+
+.final-score-item .player-name {
+  font-size: 1.1rem;
+}
+
+.final-score-item .player-score {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #e94560;
+}
+
+.replay-controls {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(26, 26, 46, 0.95);
+  padding: 15px 25px;
+  border-radius: 15px;
+  border: 2px solid #e94560;
+  display: none;
+  z-index: 150;
+  pointer-events: auto;
+  width: 80%;
+  max-width: 600px;
+}
+
+.replay-controls.active {
+  display: block;
+}
+
+.replay-progress {
+  width: 100%;
+  height: 8px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+.replay-progress-bar {
+  height: 100%;
+  background: #e94560;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+#btn-exit-replay {
+  width: 100%;
+}
+
+.menu-screen.overlay {
+  display: none;
+}
+
+.menu-screen.overlay.active {
+  display: block;
+}

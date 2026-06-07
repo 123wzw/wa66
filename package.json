@@ -1,0 +1,25 @@
+{
+  "name": "3d-catapult-multiplayer",
+  "version": "1.0.0",
+  "description": "3D multiplayer catapult game like Angry Birds with Three.js and Ammo.js",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "nodemon server/index.js",
+    "client": "cd client && npx vite",
+    "build": "cd client && npx vite build"
+  },
+  "keywords": ["three.js", "ammo.js", "websocket", "multiplayer", "game"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "ws": "^8.14.2",
+    "redis": "^4.6.10",
+    "uuid": "^9.0.1",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
